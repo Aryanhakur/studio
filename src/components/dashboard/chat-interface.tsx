@@ -80,6 +80,16 @@ export function ChatInterface() {
     });
   };
   
+  const getMessageContent = (message: Message) => {
+    if (typeof message.content === 'string') {
+      return message.content;
+    }
+    if (message.content && typeof message.content === 'object' && 'response' in message.content) {
+      return message.content.response;
+    }
+    return "";
+  }
+  
   return (
     <Card>
       <CardHeader>
@@ -111,8 +121,8 @@ export function ChatInterface() {
                       : "bg-muted"
                   )}
                 >
-                  {message.content === "" ? <Loader className="animate-spin w-5 h-5"/> : (
-                     <p className="whitespace-pre-wrap">{message.content}</p>
+                  {getMessageContent(message) === "" ? <Loader className="animate-spin w-5 h-5"/> : (
+                     <p className="whitespace-pre-wrap">{getMessageContent(message)}</p>
                   )}
                 </div>
                 {message.role === "user" && (
