@@ -73,10 +73,15 @@ export function AppSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Predictive Models">
-              <BrainCircuit />
-              Models
-            </SidebarMenuButton>
+            <Link href="/models">
+              <SidebarMenuButton 
+                tooltip="Predictive Models"
+                isActive={pathname === '/models'}
+              >
+                <BrainCircuit />
+                Models
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton tooltip="Code Execution">
