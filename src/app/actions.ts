@@ -5,6 +5,7 @@ import { z } from 'zod';
 
 const formSchema = z.object({
   prompt: z.string().min(1, "Prompt cannot be empty."),
+  history: z.string().optional(),
 });
 
 type FormState = {
@@ -16,6 +17,7 @@ type FormState = {
 export async function handlePrompt(prevState: FormState, formData: FormData): Promise<FormState> {
   const validatedFields = formSchema.safeParse({
     prompt: formData.get('prompt'),
+    history: formData.get('history'),
   });
 
   if (!validatedFields.success) {
@@ -23,7 +25,11 @@ export async function handlePrompt(prevState: FormState, formData: FormData): Pr
   }
 
   try {
-    const result = await initialPromptUnderstanding({ prompt: validatedFields.data.prompt });
+    const history = validatedFields.data.history ? JSON.parse(validatedFields.data.history) : [];
+    const result = await initialPromptUnderstanding({ 
+      prompt: validatedFields.data.prompt,
+      history
+    });
     return { data: result };
   } catch (e) {
     const errorMessage = e instanceof Error ? e.message : 'An unknown error occurred.';

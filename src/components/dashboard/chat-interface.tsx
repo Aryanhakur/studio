@@ -72,6 +72,13 @@ export function ChatInterface() {
     ]);
 
     startTransition(() => {
+      const history = messages.map(msg => ({
+        role: msg.role,
+        content: getMessageContent(msg),
+      }));
+
+      formData.append('history', JSON.stringify(history));
+
       setMessages((prev) => [
         ...prev,
         { id: prev.length + 1, role: "ai", content: "" }, // Placeholder for AI response
