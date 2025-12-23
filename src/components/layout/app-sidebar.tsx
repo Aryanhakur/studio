@@ -9,6 +9,8 @@ import {
   Settings,
   Shield,
 } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Sidebar,
   SidebarContent,
@@ -21,6 +23,8 @@ import {
 import { NexusLogo } from "@/components/icons";
 
 export function AppSidebar() {
+  const pathname = usePathname();
+
   return (
     <Sidebar
       className="border-r max-w-[280px]"
@@ -36,16 +40,26 @@ export function AppSidebar() {
       <SidebarContent className="flex-1 p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Dashboard" isActive>
-              <Home />
-              Dashboard
-            </SidebarMenuButton>
+            <Link href="/">
+              <SidebarMenuButton
+                tooltip="Dashboard"
+                isActive={pathname === '/'}
+              >
+                <Home />
+                Dashboard
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Automation">
-              <Bot />
-              Automation
-            </SidebarMenuButton>
+            <Link href="/automation">
+              <SidebarMenuButton
+                tooltip="Automation"
+                isActive={pathname === '/automation'}
+              >
+                <Bot />
+                Automation
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton tooltip="Data Analysis">
