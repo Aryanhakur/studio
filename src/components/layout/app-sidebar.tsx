@@ -62,10 +62,15 @@ export function AppSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Data Analysis">
-              <BarChart2 />
-              Data Analysis
-            </SidebarMenuButton>
+            <Link href="/analysis">
+              <SidebarMenuButton 
+                tooltip="Data Analysis"
+                isActive={pathname === '/analysis'}
+              >
+                <BarChart2 />
+                Data Analysis
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton tooltip="Predictive Models">
