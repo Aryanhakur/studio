@@ -47,7 +47,7 @@ export function MainDashboard() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          Welcome to OmniAI
+          Welcome to Nexus
         </h1>
         <p className="text-muted-foreground">
           Your intelligent assistant for automation, analysis, and insights.

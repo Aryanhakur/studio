@@ -84,7 +84,7 @@ export function ChatInterface() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Interact with OmniAI</CardTitle>
+        <CardTitle>Interact with Nexus</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <ScrollArea className="h-96 w-full rounded-md border p-4" ref={scrollAreaRef}>
@@ -149,7 +149,7 @@ export function ChatInterface() {
         >
           <Textarea
             name="prompt"
-            placeholder="Ask OmniAI to perform a task, analyze data, or generate insights..."
+            placeholder="Ask Nexus to perform a task, analyze data, or generate insights..."
             className="min-h-12 flex-1"
             disabled={isPending}
             onKeyDown={(e) => {

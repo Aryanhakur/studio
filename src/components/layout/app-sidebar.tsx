@@ -18,7 +18,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { OmniAiLogo } from "@/components/icons";
+import { NexusLogo } from "@/components/icons";
 
 export function AppSidebar() {
   return (
@@ -29,8 +29,8 @@ export function AppSidebar() {
     >
       <SidebarHeader>
         <div className="flex items-center gap-2 p-2">
-          <OmniAiLogo className="w-8 h-8 text-primary" />
-          <span className="text-lg font-semibold">OmniAI</span>
+          <NexusLogo className="w-8 h-8 text-primary" />
+          <span className="text-lg font-semibold">Nexus</span>
         </div>
       </SidebarHeader>
       <SidebarContent className="flex-1 p-2">

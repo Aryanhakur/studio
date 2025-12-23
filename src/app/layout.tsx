@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'OmniAI',
+  title: 'Nexus',
   description: 'An AI to understand, automate, and analyze.',
 };
 
