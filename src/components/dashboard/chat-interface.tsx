@@ -66,18 +66,17 @@ export function ChatInterface() {
     const prompt = formData.get("prompt") as string;
     if (!prompt.trim()) return;
 
-    setMessages((prev) => [
-      ...prev,
-      { id: prev.length + 1, role: "user", content: prompt },
-    ]);
+    const newUserMessage: Message = { id: messages.length + 1, role: "user", content: prompt };
+
+    setMessages((prev) => [...prev, newUserMessage]);
 
     startTransition(() => {
-      const history = messages.map(msg => ({
+      const historyForAI = [...messages, newUserMessage].map(msg => ({
         role: msg.role,
         content: getMessageContent(msg),
       }));
 
-      formData.append('history', JSON.stringify(history));
+      formData.append('history', JSON.stringify(historyForAI));
 
       setMessages((prev) => [
         ...prev,
@@ -87,7 +86,7 @@ export function ChatInterface() {
     });
   };
   
-  const getMessageContent = (message: Message) => {
+  const getMessageContent = (message: Message): string => {
     if (typeof message.content === 'string') {
       return message.content;
     }
@@ -128,7 +127,7 @@ export function ChatInterface() {
                       : "bg-muted"
                   )}
                 >
-                  {getMessageContent(message) === "" ? <Loader className="animate-spin w-5 h-5"/> : (
+                  {isPending && message.role === 'ai' && getMessageContent(message) === "" ? <Loader className="animate-spin w-5 h-5"/> : (
                      <p className="whitespace-pre-wrap">{getMessageContent(message)}</p>
                   )}
                 </div>
