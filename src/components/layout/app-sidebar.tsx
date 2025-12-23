@@ -84,10 +84,15 @@ export function AppSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Code Execution">
-              <Code2 />
-              Code Execution
-            </SidebarMenuButton>
+            <Link href="/code-execution">
+              <SidebarMenuButton 
+                tooltip="Code Execution"
+                isActive={pathname === '/code-execution'}
+              >
+                <Code2 />
+                Code Execution
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
