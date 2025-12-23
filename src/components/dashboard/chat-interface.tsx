@@ -105,23 +105,14 @@ export function ChatInterface() {
                 )}
                 <div
                   className={cn(
-                    "max-w-md rounded-lg p-3 text-sm",
+                    "max-w-prose rounded-lg p-3 text-sm",
                     message.role === "user"
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted"
                   )}
                 >
-                  {typeof message.content === 'string' ? (
-                     message.content === "" ? <Loader className="animate-spin w-5 h-5"/> : message.content
-                  ) : (
-                    <div className="space-y-2">
-                        <p className="font-semibold">Understanding:</p>
-                        <p>{message.content.understanding}</p>
-                        <p className="font-semibold mt-2">Configuration Suggestions:</p>
-                        <pre className="font-code bg-secondary p-2 rounded-md text-secondary-foreground text-xs overflow-x-auto">
-                            <code>{message.content.configurationSuggestions}</code>
-                        </pre>
-                    </div>
+                  {message.content === "" ? <Loader className="animate-spin w-5 h-5"/> : (
+                     <p className="whitespace-pre-wrap">{message.content}</p>
                   )}
                 </div>
                 {message.role === "user" && (
