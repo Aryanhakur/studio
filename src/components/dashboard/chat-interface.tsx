@@ -1,0 +1,174 @@
+"use client";
+
+import { useEffect, useRef, useState, useTransition } from "react";
+import { useFormState } from "react-dom";
+import { Bot, Mic, Send, User, Loader } from "lucide-react";
+import { handlePrompt } from "@/app/actions";
+import type { InitialPromptOutput } from "@/ai/flows/initial-prompt-understanding";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
+
+type Message = {
+  id: number;
+  role: "user" | "ai";
+  content: string | InitialPromptOutput;
+};
+
+const initialState: {
+  message?: string;
+  data?: InitialPromptOutput;
+  error?: string;
+} = {};
+
+export function ChatInterface() {
+  const [state, formAction] = useFormState(handlePrompt, initialState);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [isPending, startTransition] = useTransition();
+  const formRef = useRef<HTMLFormElement>(null);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (state.error) {
+      setMessages((prev) => prev.slice(0, -1)); // Remove AI loading placeholder
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: state.error,
+      });
+    }
+    if (state.data) {
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === messages.length && msg.role === 'ai'
+            ? { ...msg, content: state.data! }
+            : msg
+        )
+      );
+      formRef.current?.reset();
+    }
+  }, [state, toast, messages.length]);
+
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+      scrollAreaRef.current.scrollTo({
+        top: scrollAreaRef.current.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
+  }, [messages]);
+
+  const onFormSubmit = (formData: FormData) => {
+    const prompt = formData.get("prompt") as string;
+    if (!prompt.trim()) return;
+
+    setMessages((prev) => [
+      ...prev,
+      { id: prev.length + 1, role: "user", content: prompt },
+    ]);
+
+    startTransition(() => {
+      setMessages((prev) => [
+        ...prev,
+        { id: prev.length + 1, role: "ai", content: "" }, // Placeholder for AI response
+      ]);
+      formAction(formData);
+    });
+  };
+  
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Interact with OmniAI</CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <ScrollArea className="h-96 w-full rounded-md border p-4" ref={scrollAreaRef}>
+          <div className="flex flex-col gap-4">
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={cn(
+                  "flex items-start gap-3",
+                  message.role === "user" && "justify-end"
+                )}
+              >
+                {message.role === "ai" && (
+                  <Avatar className="w-8 h-8">
+                    <AvatarFallback>
+                      <Bot className="w-5 h-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                )}
+                <div
+                  className={cn(
+                    "max-w-md rounded-lg p-3 text-sm",
+                    message.role === "user"
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted"
+                  )}
+                >
+                  {typeof message.content === 'string' ? (
+                     message.content === "" ? <Loader className="animate-spin w-5 h-5"/> : message.content
+                  ) : (
+                    <div className="space-y-2">
+                        <p className="font-semibold">Understanding:</p>
+                        <p>{message.content.understanding}</p>
+                        <p className="font-semibold mt-2">Configuration Suggestions:</p>
+                        <pre className="font-code bg-secondary p-2 rounded-md text-secondary-foreground text-xs overflow-x-auto">
+                            <code>{message.content.configurationSuggestions}</code>
+                        </pre>
+                    </div>
+                  )}
+                </div>
+                {message.role === "user" && (
+                  <Avatar className="w-8 h-8">
+                    <AvatarFallback>
+                      <User className="w-5 h-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                )}
+              </div>
+            ))}
+             {messages.length === 0 && (
+              <div className="text-center text-muted-foreground p-8">
+                <Bot className="mx-auto h-12 w-12" />
+                <p className="mt-4">Ask me anything to get started.</p>
+              </div>
+            )}
+          </div>
+        </ScrollArea>
+        <form
+          ref={formRef}
+          action={onFormSubmit}
+          className="flex items-start gap-2"
+        >
+          <Textarea
+            name="prompt"
+            placeholder="Ask OmniAI to perform a task, analyze data, or generate insights..."
+            className="min-h-12 flex-1"
+            disabled={isPending}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                formRef.current?.requestSubmit();
+              }
+            }}
+          />
+          <Button type="button" variant="outline" size="icon" className="h-12 w-12" disabled>
+            <Mic className="h-5 w-5" />
+            <span className="sr-only">Use microphone</span>
+          </Button>
+          <Button type="submit" size="icon" className="h-12 w-12" disabled={isPending}>
+            {isPending ? <Loader className="animate-spin h-5 w-5"/> : <Send className="h-5 w-5" />}
+            <span className="sr-only">Send</span>
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
