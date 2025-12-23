@@ -7,17 +7,15 @@ export function NexusLogo(props: SVGProps<SVGSVGElement>) {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             width="1em"
             height="1em"
             {...props}
         >
-            <path d="M12 2a10 10 0 1 0 10 10" />
-            <path d="M12 2a10 10 0 1 0-7.53 16.66" />
-            <path d="M12 2a10 10 0 1 0 3.73 19.3" />
-            <path d="M2 12a10 10 0 1 0 20 0" />
+            <path d="M12 2l7.07 7.07-2.83 2.83L12 7.83 7.76 12l4.24 4.24-2.83 2.83L2 12l7.07-7.07" />
+            <path d="M22 12l-7.07 7.07-2.83-2.83L16.24 12l-4.24-4.24 2.83-2.83L22 12z" />
         </svg>
     );
 }
