@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
-import { useFormState } from "react-dom";
+import { useEffect, useRef, useState, useTransition, useActionState } from "react";
 import { Bot, Mic, Send, User, Loader } from "lucide-react";
 import { handlePrompt } from "@/app/actions";
 import type { InitialPromptOutput } from "@/ai/flows/initial-prompt-understanding";
@@ -26,7 +25,7 @@ const initialState: {
 } = {};
 
 export function ChatInterface() {
-  const [state, formAction] = useFormState(handlePrompt, initialState);
+  const [state, formAction] = useActionState(handlePrompt, initialState);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isPending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
